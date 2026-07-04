@@ -1,0 +1,13 @@
+{
+  "lock": false,
+  "tasks": {
+    "check": "deno check denops/**/*.ts",
+    "fmt": "deno fmt denops",
+    "lint": "deno lint denops",
+    "test": "deno test -A --shuffle --doc"
+  },
+  "workspace": [
+    "./denops/@ddu-sources",
+    "./denops/@ddu-kinds"
+  ]
+}
