@@ -1,9 +1,14 @@
 import { ActionFlags } from "@shougo/ddu-vim/types";
-import type { ActionArguments } from "@shougo/ddu-vim/types";
+import type {
+  ActionArguments,
+  DduItem,
+  Previewer,
+} from "@shougo/ddu-vim/types";
 import { BaseKind } from "@shougo/ddu-vim/kind";
 
 export type ActionData = {
   name: string;
+  path?: string;
 };
 
 type Params = Record<never, never>;
@@ -25,6 +30,20 @@ export class Kind extends BaseKind<Params> {
       return ActionFlags.None;
     },
   };
+
+  override getPreviewer(args: {
+    item: DduItem;
+  }): Promise<Previewer | undefined> {
+    const action = args.item.action as ActionData | undefined;
+    if (!action?.path) {
+      return Promise.resolve(undefined);
+    }
+
+    return Promise.resolve({
+      kind: "buffer",
+      path: action.path,
+    });
+  }
 
   override params(): Params {
     return {};
